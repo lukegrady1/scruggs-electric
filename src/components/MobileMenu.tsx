@@ -100,7 +100,7 @@ export function MobileMenu() {
               <ul>
                 {[{ href: "/", label: "Home" }, ...nav].map((item) => {
                   const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                  const linkCls = `block py-4 text-[24px] font-extrabold tracking-tight ${active ? "text-accent" : "text-ink"}`;
+                  const linkCls = `block py-3 text-[20px] font-extrabold tracking-tight ${active ? "text-accent" : "text-ink"}`;
                   if (item.href === "/services/") {
                     return (
                       <li key={item.href} className="border-b border-line">
@@ -116,11 +116,11 @@ export function MobileMenu() {
                             aria-label={servicesOpen ? "Hide services" : "Show services"}
                             onClick={() => setServicesOpen((v) => !v)}
                           >
-                            <ChevronDown aria-hidden size={24} strokeWidth={2.4} className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
+                            <ChevronDown aria-hidden size={22} strokeWidth={2.4} className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
                           </button>
                         </div>
                         {servicesOpen && (
-                          <ul id="mobile-services" className="mb-4 ml-1 space-y-0.5 border-l-2 border-accent/30 pl-4">
+                          <ul id="mobile-services" className="mb-3 ml-1 border-l-2 border-accent/30 pl-4">
                             {services.map((sv) => {
                               const href = `/services/${sv.slug}/`;
                               const here = pathname === href;
@@ -129,7 +129,7 @@ export function MobileMenu() {
                                   <Link
                                     href={href}
                                     aria-current={here ? "page" : undefined}
-                                    className={`block py-2 text-[17px] font-bold ${here ? "text-accent" : "text-ink-soft"}`}
+                                    className={`block py-1.5 text-[15px] font-bold ${here ? "text-accent" : "text-ink-soft"}`}
                                   >
                                     {sv.name}
                                   </Link>
@@ -151,9 +151,9 @@ export function MobileMenu() {
                 })}
               </ul>
             </nav>
-            <div className="container-x flex flex-col gap-3 pt-4 pb-[max(24px,env(safe-area-inset-bottom))]">
-              <QuoteButton size="lg" className="w-full" />
-              <CallButton size="lg" className="w-full" />
+            <div className="container-x flex flex-col gap-2.5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">
+              <QuoteButton className="w-full" />
+              <CallButton className="w-full" />
             </div>
           </div>,
           document.body,

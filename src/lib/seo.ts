@@ -13,13 +13,16 @@ export function pageMetadata({
   description,
   path,
   absolute = false,
+  shareTitle,
 }: {
   title: string;
+  /** Headline for link previews (texts, Facebook), when it should differ from the search title. */
+  shareTitle?: string;
   description: string;
   path: string;
   absolute?: boolean;
 }): Metadata {
-  const fullTitle = absolute ? title : `${title} | ${site.name}`;
+  const fullTitle = shareTitle ?? (absolute ? title : `${title} | ${site.name}`);
   return {
     title: absolute ? { absolute: title } : title,
     description,

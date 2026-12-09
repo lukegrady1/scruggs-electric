@@ -23,6 +23,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: `Electrician in Tampa, FL | ${site.name}`,
   absolute: true,
+  shareTitle: `${site.name} in Tampa, FL`,
   description: `Tampa electrician since ${site.founded}: panel upgrades, rewiring, knob-and-tube, lighting and 4-point repairs. Licensed & insured. Call ${site.phone}.`,
   path: "/",
 });
