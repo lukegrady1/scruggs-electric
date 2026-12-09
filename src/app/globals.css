@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/*
+  Scruggs Electric design tokens.
+
+  Same agency DNA as the other Grady Digital builds (one accent that does
+  every accent job, pill buttons, rounded cards with a soft lift, small
+  tracked uppercase eyebrows), with a contractor feel borrowed from the
+  Fence Co. of Columbus reference: white header, bold friendly headlines,
+  photo service cards, dark process/areas bands.
+
+  Palette comes from the Scruggs logo: bolt red (accent), badge maroon,
+  cream plate. Components never hard-code a hex value; everything reads
+  these variables. Keep src/content/theme.ts in sync (OG images, manifest).
+*/
+:root {
+  --bg: #ffffff;
+  --bg-soft: #faf6f0; /* alternate bands */
+  --cream: #f7efe2; /* icon tiles, numerals */
+  --ink: #1b1514;
+  --ink-soft: #4a403d;
+  --muted: #6f6461;
+  --line: #e9e1d6;
+
+  --accent: #d42a1e; /* bolt red: buttons, eyebrows (white text passes AA at 16px+ bold) */
+  --accent-hover: #b81f15;
+  --accent-bright: #ff7a6b; /* red type on dark bands (passes AA) */
+  --maroon: #7a0d0d;
+  --maroon-deep: #3d0606; /* top bar, CTA overlay */
+  --dark: #1e1211; /* process + areas bands */
+  --darker: #140c0b; /* footer */
+
+  --on-dark: #ffffff;
+  --on-dark-soft: #d9c9c4;
+
+  --shadow-lift: 0 1px 2px rgb(30 18 17 / 0.06), 0 8px 24px rgb(30 18 17 / 0.08);
+  --shadow-lg: 0 2px 4px rgb(30 18 17 / 0.06), 0 24px 60px rgb(30 18 17 / 0.18);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-bright: var(--accent-bright);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-dark: var(--dark);
+  --color-darker: var(--darker);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-star: #fbbc05;
+
+  --font-sans: var(--font-sans-family), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --shadow-lift: var(--shadow-lift);
+  --shadow-lg: var(--shadow-lg);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  scroll-padding-top: 7.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+}
+
+::selection {
+  background: #fbd5d1;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* ---------- Type scale ---------- */
+  .h1,
+  .h2,
+  .h3 {
+    font-weight: 800;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .h1 {
+    font-size: 2.5rem;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .h2 {
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 640px) {
+    .h1 {
+      font-size: 3.25rem;
+    }
+    .h2 {
+      font-size: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .h1 {
+      font-size: 4rem;
+    }
+    .h2 {
+      font-size: 2.875rem;
+    }
+    .h3 {
+      font-size: 1.3125rem;
+    }
+  }
+  .h1 em,
+  .h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .on-dark .h1,
+  .on-dark .h2,
+  .on-dark .h3 {
+    color: var(--on-dark);
+  }
+  .on-dark .h1 em,
+  .on-dark .h2 em {
+    color: var(--accent-bright);
+  }
+  /* White cards sitting on a dark band keep dark type. */
+  .on-dark .card {
+    color: var(--ink-soft);
+  }
+  .on-dark .card .h3 {
+    color: var(--ink);
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .on-dark .eyebrow {
+    color: var(--accent-bright);
+  }
+
+  /* ---------- Layout ---------- */
+  .container-x {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1.125rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 1.5rem;
+    }
+  }
+  .section {
+    padding-block: 4.5rem;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 6.5rem;
+    }
+  }
+
+  .on-dark {
+    background: var(--dark);
+    color: var(--on-dark-soft);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out),
+      transform 150ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn .arrow {
+    transition: transform 200ms var(--ease-out);
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(212 42 30 / 0.3);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-secondary {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-light {
+    color: #fff;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
+  }
+  .btn-light:hover {
+    background: #fff;
+    color: var(--ink);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--maroon);
+  }
+  .btn-white:hover {
+    background: var(--cream);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0 1.2rem;
+    font-size: 0.9375rem;
+  }
+  .btn-lg {
+    min-height: 3.6rem;
+    padding: 0 1.9rem;
+    font-size: 1.0625rem;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .text-link .arrow {
+    transition: transform 200ms var(--ease-out);
+  }
+  .text-link:hover .arrow,
+  .group:hover .text-link .arrow {
+    transform: translateX(4px);
+  }
+
+  .prose-link {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 4px;
+  }
+  .prose-link:hover {
+    color: var(--accent);
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1.125rem;
+    box-shadow: var(--shadow-lift);
+    transition:
+      transform 250ms var(--ease-out),
+      box-shadow 250ms var(--ease-out);
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    background: var(--cream);
+    color: var(--maroon);
+  }
+  .icon-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 0 8px rgb(212 42 30 / 0.1);
+  }
+
+  .stars {
+    color: var(--color-star);
+    letter-spacing: 1px;
+  }
+}
+
+/* ---------- Reveal on scroll ---------- */
+/* Only hide content once JS has confirmed it can reveal it again. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
+
+/* Grid items default to min-width:auto, which can push columns past the viewport on phones. */
+.grid > * {
+  min-width: 0;
+}

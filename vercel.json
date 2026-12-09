@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/about-us", "destination": "/about/", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact/", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy/", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms/", "permanent": true },
+    { "source": "/thank-you", "destination": "/contact/", "permanent": false }
+  ]
+}
