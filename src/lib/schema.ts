@@ -45,9 +45,28 @@ const areaServed = () => [
   ...schemaCities.map((name) => ({ "@type": "City", name: `${name}, FL` })),
 ];
 
+/*
+  Google's image metadata check wants creator as an inline Organization or
+  Person (a bare {"@id"} reference reads as an invalid type), plus credit,
+  copyright and licence fields. Every photo on the site is the business's own;
+  the terms page holds the intellectual-property terms, contact is where to ask.
+*/
 function imageObject(p: Photo) {
   if (!p.src) return undefined;
-  return clean({ "@type": "ImageObject", contentUrl: abs(p.src), url: abs(p.src), caption: p.alt, width: p.width, height: p.height });
+  return clean({
+    "@type": "ImageObject",
+    contentUrl: abs(p.src),
+    url: abs(p.src),
+    caption: p.alt,
+    width: p.width,
+    height: p.height,
+    creator: { "@type": "Organization", "@id": businessId, name: site.name, url: siteUrl },
+    copyrightHolder: { "@type": "Organization", "@id": businessId, name: site.name },
+    creditText: site.name,
+    copyrightNotice: `© ${site.legalName}`,
+    license: `${siteUrl}/terms/`,
+    acquireLicensePage: `${siteUrl}/contact/`,
+  });
 }
 
 export function businessSchema() {
@@ -202,7 +221,7 @@ export function imageGallerySchema(opts: { name: string; description: string; pa
     url: `${siteUrl}${opts.path}`,
     isPartOf: { "@id": websiteId },
     about: { "@id": businessId },
-    associatedMedia: opts.images.map((p) => ({ ...imageObject(p), creator: { "@id": businessId } })),
+    associatedMedia: opts.images.map(imageObject),
   });
 }
 
