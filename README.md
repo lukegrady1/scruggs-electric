@@ -48,8 +48,8 @@ and styled to match the site (Plus Jakarta Sans, cream fields, red pill button).
 
 | Where | GHL form | ID | Fields |
 |---|---|---|---|
-| Home hero | Website – Hero Quote Form | `WeAlPptqQyvE5S78Qi4B` | name + phone, email + service (two columns), message |
-| `/contact/` | Website – Contact Form | `GZvaTFftntGUZjIlEqgg` | name, phone, email, property address, service needed, message (required) |
+| Home hero | Website – Hero Quote Form | `AL2aOs3DPm30PHSNy3DJ` | name + phone, email + service (two columns), message; all required |
+| `/contact/` | Website – Contact Form | `1se9NyMR6A46dL0JZKSD` | name, phone, email, property address, service needed, message (required) |
 
 "Service needed" saves to the contact custom field `contact.service_needed`; the message saves to `contact.your_message`.
 Fields, the thank-you message and styling are edited in GHL, not here. All "Get a Free Quote" buttons go to `/contact/#quote`.
