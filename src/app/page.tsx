@@ -35,11 +35,11 @@ export default function HomePage() {
       {/*
         Desktop: the crew photo fills the hero behind a dark overlay.
         Phones/tablets: a tall narrow background would only show two or three of
-        the seven guys, so the whole photo sits as a rounded image under the
+        the eight people, so the whole photo sits as a rounded image under the
         headline and description instead.
       */}
       <section className="on-dark relative isolate overflow-hidden bg-[#190807]">
-        <Image src={photos.heroCrew.src} alt="" fill priority sizes="100vw" className="-z-20 hidden object-cover object-[55%_30%] lg:block" />
+        <Image src={photos.heroCrew.src} alt="" fill priority sizes="100vw" className="-z-20 hidden object-cover object-[50%_22%] lg:block" />
         <div
           aria-hidden
           className="absolute inset-0 -z-10 hidden bg-[linear-gradient(0deg,rgb(25_8_7/0.5),transparent_40%),linear-gradient(90deg,rgb(25_8_7/0.93)_0%,rgb(25_8_7/0.8)_45%,rgb(25_8_7/0.5)_100%)] lg:block"
@@ -59,8 +59,8 @@ export default function HomePage() {
               <strong className="font-extrabold text-white">Serving Tampa since {site.founded}.</strong> Family-owned and based in {site.neighborhood}, Scruggs Electric handles panel upgrades, rewiring, lighting and 4-point inspection repairs
               for homes and businesses across Tampa Bay. Clear pricing, careful work.
             </p>
-            <div className="relative mt-7 aspect-[16/9] w-full max-w-[640px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_18px_40px_rgb(0_0_0/0.35)] lg:hidden">
-              <Image src={photos.heroCrew.src} alt={photos.heroCrew.alt} fill priority sizes="(min-width: 1024px) 1px, (min-width: 640px) 640px, 100vw" className="object-cover object-[50%_35%]" />
+            <div className="relative mt-7 aspect-[6/5] w-full max-w-[640px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_18px_40px_rgb(0_0_0/0.35)] lg:hidden">
+              <Image src={photos.heroCrew.src} alt={photos.heroCrew.alt} fill priority sizes="(min-width: 1024px) 1px, (min-width: 640px) 640px, 100vw" className="object-cover object-[50%_30%]" />
             </div>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <CallButton variant="primary" size="lg" />

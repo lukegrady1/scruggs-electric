@@ -82,7 +82,7 @@ export default function AboutPage() {
               width={photos.crewGroup.width}
               height={photos.crewGroup.height}
               sizes="340px"
-              className="absolute -right-2 -bottom-6 aspect-[4/3] w-[58%] rounded-[1.25rem] border-[6px] border-white object-cover object-[60%_40%] shadow-lg sm:-right-7 sm:-bottom-7"
+              className="absolute -right-2 -bottom-6 aspect-[4/3] w-[58%] rounded-[1.25rem] border-[6px] border-white object-cover object-[50%_25%] shadow-lg sm:-right-7 sm:-bottom-7"
             />
             <div className="absolute top-6 -left-2 flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-lg sm:top-8 sm:-left-6 sm:p-4">
               {site.badges.map((b) => (

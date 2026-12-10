@@ -10,11 +10,11 @@ export const photos = {
   about: { src: "/images/electrician-wiring-panel-tampa.webp", alt: "Scruggs Electric electrician wiring a panel", width: 1200, height: 1600 },
   crew: { src: "/images/scruggs-electric-crew.webp", alt: "The Scruggs Electric crew on a job site", width: 1080, height: 1472 },
   cta: { src: "/images/cta-service-upgrade-tampa.webp", alt: "Electrician working on an exterior service panel", width: 1600, height: 992 },
-  heroCrew: { src: "/images/scruggs-electric-crew-generator-install-tampa.webp", alt: "The Scruggs Electric crew in company shirts at a commercial generator install", width: 1920, height: 1040 },
+  heroCrew: { src: "/images/scruggs-electric-team-office-steps-tampa.webp", alt: "The Scruggs Electric team in company shirts on the front steps of their Seminole Heights office", width: 1599, height: 1330 },
   team: { src: "/images/scruggs-electric-team-seminole-heights-office.webp", alt: "The Scruggs Electric crew on the front steps of their Seminole Heights office", width: 1600, height: 729 },
   teamPorch: { src: "/images/scruggs-electric-team-porch.webp", alt: "Scruggs Electric electricians on the office porch", width: 1600, height: 900 },
   teamFamilies: { src: "/images/scruggs-electric-team-and-families.webp", alt: "The Scruggs Electric team and their families on the office steps", width: 1600, height: 1200 },
-  crewGroup: { src: "/images/scruggs-electric-crew-tampa.webp", alt: "Scruggs Electric crew in company shirts on the office porch", width: 1600, height: 900 },
+  crewGroup: { src: "/images/scruggs-electric-team-office-steps-tampa.webp", alt: "The Scruggs Electric team in company shirts on the front steps of their Seminole Heights office", width: 1599, height: 1330 },
   founder: { src: "/images/dennis-scruggs-founder.webp", alt: "Dennis Scruggs, founder of Scruggs Electric", width: 1096, height: 1600 },
 } satisfies Record<string, Photo>;
 
