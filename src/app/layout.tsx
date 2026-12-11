@@ -11,6 +11,8 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { TopBar } from "@/components/TopBar";
 import { businessSchema, websiteSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 /* Plus Jakarta Sans everywhere: heavy, friendly headlines (Fence Co. feel), crisp body text. */
 const sans = Plus_Jakarta_Sans({
@@ -59,7 +61,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileActionBar />
         <RevealObserver />
+        <SiteAnalytics />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }
